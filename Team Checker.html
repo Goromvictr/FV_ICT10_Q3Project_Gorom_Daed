@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <title>Team Checker</title>
+<style>
+    body{
+        font-family: "Poppins", sans-serif;
+        color: white;
+        margin: 20px;
+        background-image: url('https://i.pinimg.com/736x/a2/cb/10/a2cb103b218e5fddb07e3286ef3ee217.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+    .container1{
+        background-color: #49613d;
+        padding: 15px;
+        border-radius: 9px;
+        background: transparent;
+		backdrop-filter: blur(30px);
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        max-width: 600px;
+        margin: auto;
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+    h1 {
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        margin-bottom: 30px;
+    }
+    label {
+        color: #fff;
+        font-size: 16px;
+        display: block;
+        margin: 10px 0;
+    }
+    a{
+        color: #FFFFFF;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    a:hover{
+        text-decoration: underline;
+    }
+    .navbar{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #546c49;
+        padding: 0 32px;
+        height: 56px;
+        border-radius: 10px;
+        margin: 0 auto 24px auto;
+        max-width: 900px;
+        background: transparent;
+		backdrop-filter: blur(30px);
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+    .navbar-brand{
+        color: #fff;
+        font-size: 1.5em;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-decoration: none;
+    }
+    .navbar-links{
+        display: flex;
+        gap: 32px;
+    }
+    .navbar-links a{
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .navbar-links a:hover{
+        color: #9ccc65;
+    }
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+        cursor: pointer;
+        accent-color: #7cb342;
+    }
+    select {
+        padding: 8px 12px;
+        border: 2px solid #7cb342;
+        border-radius: 5px;
+        background-color: #fff;
+        color: #333;
+        font-size: 14px;
+        cursor: pointer;
+        margin-left: 8px;
+        transition: all 0.3s ease;
+    }
+    select:hover {
+        border-color: #9ccc65;
+        box-shadow: 0 0 5px rgba(124, 179, 66, 0.3);
+    }
+    button {
+        background-color: #7cb342;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        margin: 8px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    button:hover {
+        background-color: #9ccc65;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <span class="navbar-brand">OBMC</span>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="Team Checker.html">Team Checker</a>
+            <a href="List of Players.html">Players</a>
+        </div>
+    </nav>
+    <div class="container1">
+        <center>
+            <h1>Intrams Team Checker</h1>
+            
+            <form id="teamForm">
+                <label>
+                    <input type="checkbox" id="registered"> Are you registered?
+                </label>
+                <br><br>
+                <label>
+                    <input type="checkbox" id="medicalCert"> Do you have a medical certificate?
+                </label>
+                <br><br>
+                    <label>What's your grade level?
+                        <select id="gradeLevel">
+                            <option value="" disabled selected hidden>Select Grade Level</option>
+                            <option value="Grade 12">Grade 12</option>
+                            <option value="Grade 11">Grade 11</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 7">Grade 7</option>
+                        </select>
+                    </label>
+                <br><br>
+                    <label>Select your section:
+                        <select id="selectSection">
+                            <option value="" disabled selected>Select Section</option>
+                            <option value="Tinio">Tinio (if Grade 12)</option>
+                            <option value="Jose">Jose (if Grade 12)</option>
+                            <option value="Amorsolo">Amorsolo (if Grade 11)</option>
+                            <option value="Luna">Luna (if Grade 11)</option>
+                            <option value="Topaz">Topaz</option>
+                            <option value="Sapphire">Sapphire</option>
+                            <option value="Ruby">Ruby</option>
+                            <option value="Jade">Jade (if Grade 8 & 9)</option>
+                            <option value="Emerald">Emerald</option>
+                        </select>
+                    </label>
+                <br><br>
+                <button type="button" onclick="checkTeamStatus()">Check Status</button>
+                <button type="button" onclick="clearStatus()">Clear</button>
+            </form>
+
+            <br><br>
+            
+            <div id="result"></div>
+        </center>
+    </div>
+    
+    <script type="py" src="teamchecker.py"></script>
+</body>
